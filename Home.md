@@ -10,6 +10,7 @@ Logger and analysis tool for the **Mellow FLY-ALPS pressure module**. It reads t
 - [Moonraker Integration](Moonraker-Integration): per-print sessions, CORS, mixed content
 - [G-code Preview and Sync](G-code-Preview-and-Sync): 3D colour-coded preview and time sync
 - [Force Calibration](Force-Calibration): counts to force, recommended values
+- [Pressure Advance Testing](Pressure-Advance-Testing): in-air PA sweep, analysis, contact tests
 - [Device Protocol](Device-Protocol): serial commands and stream format
 - [Python Service](Python-Service): headless logger for the printer's Pi
 - [Architecture and Development](Architecture-and-Development): code layout, tests, deployment
