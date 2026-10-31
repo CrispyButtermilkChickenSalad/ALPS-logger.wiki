@@ -5,6 +5,9 @@
 - The ALPS connected over **USB-C** (the UART link to a SHT36 only gives a digital trigger).
 - Close Mellow's web tool and any serial terminal: only one program can hold the port.
 
+## UART probe and USB streaming together
+The ALPS can stay wired to the toolboard (e.g. SHT36 over UART) as the Klipper probe while the USB-C stream is read by the logger or Mellow's web tool. User-tested: with the Klipper host and SHT36 powered on first and the ALPS already connected, plugging in USB afterwards worked. The trigger LED flashed under load, and both this logger and Mellow's tool saw the count change. The logger can stay connected the whole time. Untested: other power-up orders, and probing during a full print.
+
 ## Record
 1. Open the [web app](https://crispybuttermilkchickensalad.github.io/ALPS-logger/).
 2. **Connect ALPS (USB)** and choose the port. No hardware? Use **Simulator**.
