@@ -18,7 +18,9 @@ The ALPS can stay wired to the toolboard (e.g. SHT36 over UART) as the Klipper p
 ## Sessions
 The *Recorded sessions* list lets you view (drag to zoom, double-click to reset), download CSV or delete. Data is stored only in your browser (IndexedDB). Nothing is uploaded.
 
-CSV columns: `t_s, epoch, raw, filtered, z, x, y`. x, y and z are empty unless Moonraker was enabled.
+CSV columns: `t_s, epoch, raw, filtered, z, x, y`. `raw` and `filtered` are **always ADC counts**, so exports stay comparable between sessions. x, y and z are empty unless Moonraker was enabled.
+
+**Calibrated export.** If a calibration is active on the Calibration tab (counts/gram set, by fit or estimate), the CSV gains two extra columns, `force_raw_<unit>` and `force_filtered_<unit>` (g, N or kg), computed as `(counts - tare) / counts_per_gram`. A `.meta.json` file is downloaded alongside with the unit, counts/gram, tare (and whether it was captured or auto-taken as the median of the first 2 s), sign inversion, and column units. Keep both files together for research logs. With no calibration only the count columns are written. The calibration used is the one in your browser at the time you press CSV, not a per-session record, so keep the meta file. The Python service CSV is counts only.
 
 ## Threshold
 Read and set the module's trigger threshold from the *Threshold* box. Values are in raw counts.
