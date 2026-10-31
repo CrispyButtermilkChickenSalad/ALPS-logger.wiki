@@ -39,3 +39,9 @@ Read and set the module's trigger threshold from the *Threshold* box. Values are
 python -m http.server 8090 --directory docs
 ```
 Then open http://localhost:8090. This also lets the page talk to a plain `http://` Moonraker.
+
+## Recent session and folder sessions
+- **Most recent session** (Live tab) shows the latest recording with stats, a chart, and View / CSV / "Use in G-code tab" buttons.
+- **Saved sessions in folder** lists the CSVs auto-saved to the folder you chose under "Keep your data safe" (Chrome/Edge). Each row has **View**, **Import** (copy into the browser database) and **G-code tab**.
+- The **G-code preview** and **PA test** session pickers have two groups: browser sessions and folder sessions.
+- Folder CSVs hold counts only (extra `force_*` columns are ignored), and the Moonraker file name is not stored, so fetch or load the G-code manually.
