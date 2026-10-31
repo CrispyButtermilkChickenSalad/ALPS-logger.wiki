@@ -20,7 +20,16 @@ The *Recorded sessions* list lets you view (drag to zoom, double-click to reset)
 
 CSV columns: `t_s, epoch, raw, filtered, z, x, y`. `raw` and `filtered` are **always ADC counts**, so exports stay comparable between sessions. x, y and z are empty unless Moonraker was enabled.
 
-**Calibrated export.** If a calibration is active on the Calibration tab (counts/gram set, by fit or estimate), the CSV gains two extra columns, `force_raw_<unit>` and `force_filtered_<unit>` (g, N or kg), computed as `(counts - tare) / counts_per_gram`. A `.meta.json` file is downloaded alongside with the unit, counts/gram, tare (and whether it was captured or auto-taken as the median of the first 2 s), sign inversion, and column units. Keep both files together for research logs. With no calibration only the count columns are written. The calibration used is the one in your browser at the time you press CSV, not a per-session record, so keep the meta file. The Python service CSV is counts only.
+## Keeping your data safe
+
+Sessions are written to your browser's IndexedDB while recording, so closing the tab keeps what was captured (the recording itself stops). To protect against the browser deleting site data:
+
+- **Persistent storage:** the app asks the browser to keep its data; the *Keep your data safe* panel shows whether it was granted.
+- **Auto-save to folder (Chrome/Edge):** pick a folder and each new session is also appended live to `alps_<id>_<name>.csv` there (counts only, same columns as the manual CSV). The permission may need re-enabling after a restart (button appears). Starts with the next session, not one already recording. Write errors are shown but never interrupt recording.
+- **Backup / restore:** *Backup all sessions* downloads one JSON file; *Restore from backup* adds its sessions back as new sessions.
+- **Unattended logging:** use the [Python Service](Python-Service), which does not depend on a browser tab.
+
+## Calibrated export If a calibration is active on the Calibration tab (counts/gram set, by fit or estimate), the CSV gains two extra columns, `force_raw_<unit>` and `force_filtered_<unit>` (g, N or kg), computed as `(counts - tare) / counts_per_gram`. A `.meta.json` file is downloaded alongside with the unit, counts/gram, tare (and whether it was captured or auto-taken as the median of the first 2 s), sign inversion, and column units. Keep both files together for research logs. With no calibration only the count columns are written. The calibration used is the one in your browser at the time you press CSV, not a per-session record, so keep the meta file. The Python service CSV is counts only.
 
 ## Threshold
 Read and set the module's trigger threshold from the *Threshold* box. Values are in raw counts.
