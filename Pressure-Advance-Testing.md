@@ -12,7 +12,7 @@ If K is too low the force rises slowly after a flow step and has a tail after th
 
 1. Heat the nozzle, park it clear of the bed and any part (default X110 Y110 Z30, change in the tab).
 2. In `printer.cfg` set `[extruder] max_extrude_cross_section` to the value the tab prints (the wobble move has a tiny cross-section).
-3. Start recording (Live tab or Moonraker) **before** starting the print and keep it running after.
+3. Start recording (Record tab or Moonraker, in Full raw capture mode) **before** starting the print and keep it running after.
 4. Run the generated file. For each K: one slow/gap leg, then N x (fast 0.25 s, slow 1.0 s).
 
 Klipper only applies PA to moves with an X/Y component, so extrusion is paired with a tiny 0.05 mm wobble move (alternating direction).

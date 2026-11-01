@@ -1,6 +1,6 @@
 # Long Print Capture
 
-A print can run for hours. Storing every sample (hundreds per second) gives huge files that are mostly baseline noise. The **Capture for long prints** panel on the Live tab records three small, always-on summaries and keeps full-rate data only where something happens.
+A print can run for hours. Storing every sample (hundreds per second) gives huge files that are mostly baseline noise. The **Capture for long prints** panel on the Record tab records three small, always-on summaries and keeps full-rate data only where something happens.
 
 ## What is stored
 
@@ -41,7 +41,7 @@ A layer starts when Z moves by at least 0.05 mm and stays there for 1.5 s, so a 
 
 ## Viewing
 
-Select a session with **View**. For triggered or envelope-only sessions the chart is drawn from the envelope (mean with the min/max band) for the whole print. Below it:
+Select a session with **View** (Sessions tab). For triggered or envelope-only sessions the chart is drawn from the envelope (mean with the min/max band) for the whole print. Below it:
 
 - the **Layers** table and the **Events** table (time since start, triggers, peak deviation, Z);
 - **Zoom** on an event jumps the chart to it, and **Raw** draws the kept full-rate samples around it (when the mode kept them).
@@ -63,3 +63,7 @@ If auto-save to a folder is on, the three summary files are appended live next t
 - Raw data in triggered mode has gaps, so the G-code sync and PA analysis tabs only see the event windows. Use *Full raw* for those tests.
 - A recording that is cut off (tab closed) loses the in-progress bucket, layer and event; everything flushed before that is kept.
 - Folder sessions loaded from CSV only contain the raw CSV, not the envelope.
+
+## G-code preview
+
+For triggered or envelope-only sessions the G-code tab builds its colours from the **envelope** (bucket mean, ~100 ms resolution) rather than the gappy raw rows, so the whole print is coloured. Toolhead positions come from the envelope too. Very short features (< one bucket) are averaged. Full-raw sessions are unchanged. The PA analysis always uses raw samples, so record PA tests in *Full raw* mode.
