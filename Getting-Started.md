@@ -41,11 +41,11 @@ python -m http.server 8090 --directory docs
 Then open http://localhost:8090. This also lets the page talk to a plain `http://` Moonraker.
 
 ## Recent session and folder sessions
-- **Most recent session** (Record tab) shows the latest recording with stats, a chart, and View / CSV / "Use in G-code tab" buttons.
+- **Most recent session** (Record tab) shows the latest recording with stats, a chart, and Zoom view / CSV / "Use in G-code tab" buttons. It is an overview: choose a window (30 s to 15 min, or the whole session) and scroll through longer recordings with the bar under the chart (or the mouse wheel). "Y scale" fits the vertical axis to the visible window (default) or the whole session, and Y + / Y - zoom it. Use Zoom view for analysis.
 - **Saved sessions in folder** lists the CSVs auto-saved to the folder you chose under "Keep your data safe" (Chrome/Edge). Each row has **View**, **Import** (copy into the browser database) and **G-code tab**.
 - The **G-code preview** and **PA test** session pickers have two groups: browser sessions and folder sessions.
 - Folder CSVs hold counts only (extra `force_*` columns are ignored), and the Moonraker file name is not stored, so fetch or load the G-code manually.
 
 ## Tabs
 
-Record (device, live chart, capture settings, latest session) · Sessions (all recordings, summary, folder list) · G-code preview · Calibration · PA test · Settings (Moonraker, data safety).
+Record (device, live chart, capture settings, latest session) ï¿½ Sessions (all recordings, summary, folder list) ï¿½ G-code preview ï¿½ Calibration ï¿½ PA test ï¿½ Settings (Moonraker, data safety).
