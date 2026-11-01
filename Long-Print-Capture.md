@@ -50,7 +50,7 @@ Select a session with **View** (Sessions tab). For triggered or summary trace-on
 
 From the summary box:
 
-- `alps_<id>_<name>.env.csv`: summary trace
+- `alps_<id>_<name>.summary.csv`: summary trace
 - `alps_<id>_<name>.layers.csv`: layers
 - `alps_<id>_<name>.events.csv`
 
@@ -69,5 +69,5 @@ If auto-save to a folder is on, the three summary files are appended live next t
 For triggered or summary trace-only sessions the G-code tab builds its colours from the **summary trace** (bucket mean, ~100 ms resolution) rather than the gappy raw rows, so the whole print is coloured. Toolhead positions come from the summary trace too. Very short features (< one bucket) are averaged. Full-raw sessions are unchanged. The PA analysis always uses raw samples, so record PA tests in *Full raw* mode.
 ## Navigating a chart
 
-On the Sessions tab: mouse wheel zooms at the cursor, dragging on the chart selects a window to zoom into, shift+wheel pans, double-click shows everything. The + / - / Show all buttons and the scrollbar under the chart (drag the thumb to pan, click the track to jump) do the same for the time axis. The file suffix stays .env.csv for compatibility with earlier recordings.
+On the Sessions tab: mouse wheel zooms at the cursor, dragging on the chart selects a window to zoom into, shift+wheel pans, double-click shows everything. The + / - / Show all buttons and the scrollbar under the chart (drag the thumb to pan, click the track to jump) do the same for the time axis. Older `.env.csv` sidecar files are still hidden from the folder list.
 
