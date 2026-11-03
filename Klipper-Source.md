@@ -13,7 +13,7 @@ Moonraker's websocket accepts `printer.load_cell.dump_force` but never forwards 
 
 ## Running the bridge (on the Klipper host)
 
-Copy `bridge/alps_klipper_bridge.py` to the host and run `python3 alps_klipper_bridge.py` (stdlib only). Options: `--socket` (default `~/printer_data/comms/klippy.sock`), `--host` (default `0.0.0.0`), `--port` (default 7126), `--cell` is chosen by the web app. It talks to Klipper's API socket (Klipper must run with `-a`, which Moonraker already requires), calls `load_cell/dump_force`, and serves newline-delimited JSON on `GET /stream?cell=load_cell_probe`; `GET /status` reports health. It reconnects automatically. Run it under systemd if you want it always on.
+Copy `bridge/alps_klipper_bridge.py` to the host and run `python3 alps_klipper_bridge.py` (stdlib only, Python 3.9+). For always-on use install `bridge/alps-bridge.service` into `/etc/systemd/system/` and `sudo systemctl enable --now alps-bridge`. Options: `--socket` (default `~/printer_data/comms/klippy.sock`), `--host` (default `0.0.0.0`), `--port` (default 7126), `--cell` is chosen by the web app. It talks to Klipper's API socket (Klipper must run with `-a`, which Moonraker already requires), calls `load_cell/dump_force`, and serves newline-delimited JSON on `GET /stream?cell=load_cell_probe`; `GET /status` reports health. It reconnects automatically. Run it under systemd if you want it always on.
 
 In the app choose *Data: Full rate via bridge*, the Moonraker URL, and the bridge URL (defaults to the same host on port 7126).
 
