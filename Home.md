@@ -8,6 +8,7 @@ Logger and analysis tool for the **Mellow FLY-ALPS pressure module**. It reads t
 
 - [Getting Started](Getting-Started): connect the device, record, export
 - [Moonraker Integration](Moonraker-Integration): per-print sessions, CORS, mixed content
+- [Klipper Source](Klipper-Source): use an ALPS flashed as a Klipper MCU (poll mode and full-rate bridge)
 - [G-code Preview and Sync](G-code-Preview-and-Sync): 3D colour-coded preview and time sync
 - [Force Calibration](Force-Calibration): counts to force, recommended values
 - [Pressure Advance Testing](Pressure-Advance-Testing): in-air PA sweep, analysis, contact tests
